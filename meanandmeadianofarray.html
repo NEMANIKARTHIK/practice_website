@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamic Mean & Median</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; background-color: #f4f7f6; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 500px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .stats { margin-top: 20px; border-top: 2px solid #eee; padding-top: 10px; }
+        .val { font-weight: bold; color: #007bff; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h3>Enter Numbers</h3>
+    <small>Separate numbers with commas (e.g., 10, 20, 30)</small>
+    <input type="text" id="userInput" placeholder="e.g. 5, 12, 8, 3" oninput="calculate()">
+
+    <div class="stats">
+        <p>Mean: <span id="mean" class="val">-</span></p>
+        <p>Median: <span id="median" class="val">-</span></p>
+        <p>Sorted Array: <span id="sorted" class="val">-</span></p>
+    </div>
+</div>
+
+<script>
+function calculate() {
+    const input = document.getElementById('userInput').value;
+    
+    // 1. Convert string to array of numbers
+    // This regex splits by comma, trims whitespace, and filters out non-numbers
+    const nums = input.split(',')
+                      .map(n => parseFloat(n.trim()))
+                      .filter(n => !isNaN(n));
+
+    if (nums.length === 0) {
+        reset();
+        return;
+    }
+
+    // 2. Mean Logic
+    const mean = nums.reduce((a, b) => a + b, 0) / nums.length;
+
+    // 3. Median Logic
+    const sorted = [...nums].sort((a, b) => a - b);
+    let median;
+    const mid = Math.floor(sorted.length / 2);
+
+    if (sorted.length % 2 === 0) {
+        median = (sorted[mid - 1] + sorted[mid]) / 2;
+    } else {
+        median = sorted[mid];
+    }
+
+    // 4.Update UI
+    document.getElementById('mean').innerText = mean.toFixed(2);
+    document.getElementById('median').innerText = median;
+    document.getElementById('sorted').innerText = JSON.stringify(sorted);
+}
+
+function reset() {
+    document.getElementById('mean').innerText = "-";
+    document.getElementById('median').innerText = "-";
+    document.getElementById('sorted').innerText = "-";
+}
+</script>
+
+</body>
+</html>

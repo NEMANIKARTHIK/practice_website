@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Theme Selector</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            transition: 0.5s;
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body id="body">
+
+    <h1>Choose Your Theme</h1>
+
+    <div class="container">
+        <button onclick="setTheme('red')">Red</button>
+        <button onclick="setTheme('blue')">Blue</button>
+        <button onclick="setTheme('green')">Green</button>
+        <button onclick="setTheme('dark')">Dark</button>
+        <button onclick="setTheme('purple')">Purple</button>
+        <button onclick="setTheme('orange')">Orange</button>
+    </div>
+
+    <script>
+        function setTheme(theme) {
+
+            let body = document.getElementById("body");
+
+            if (theme === "red") {
+                body.style.backgroundColor = "#ff4d4d";
+                body.style.color = "white";
+            }
+
+            else if (theme === "blue") {
+                body.style.backgroundColor = "#3498db";
+                body.style.color = "white";
+            }
+
+            else if (theme === "green") {
+                body.style.backgroundColor = "#2ecc71";
+                body.style.color = "white";
+            }
+
+            else if (theme === "dark") {
+                body.style.backgroundColor = "#2c3e50";
+                body.style.color = "#ecf0f1";
+            }
+
+            else if (theme === "purple") {
+                body.style.backgroundColor = "#9b59b6";
+                body.style.color = "white";
+            }
+
+            else if (theme === "orange") {
+                body.style.backgroundColor = "#e67e22";
+                body.style.color = "white";
+            }
+        }
+    </script>
+
+</body>
+</html>

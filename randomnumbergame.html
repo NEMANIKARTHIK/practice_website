@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Guess the Number Game</title>
+</head>
+
+<body>
+
+<h2>Guess the Number Game</h2>
+<p>Guess a number between 1 and 100</p>
+
+<input type="number" id="guess">
+<button onclick="checkGuess()">Submit</button>
+
+<p id="msg"></p>
+<p id="prize"></p>
+
+<script>
+let randomNumber = Math.floor(Math.random() * 100) + 1;
+let prizeMoney = 100;
+let attempts = 0;
+
+document.getElementById("prize").innerHTML = "💰 Prize: ₹" + prizeMoney;
+
+function checkGuess() {
+    let userGuess = Number(document.getElementById("guess").value);
+    attempts++;
+
+    if (prizeMoney <= 0) {
+        document.getElementById("msg").innerHTML = "❌ Game Over! Prize is ₹0. Number was " + randomNumber;
+        return;
+    }
+
+    if (userGuess === randomNumber) {
+        document.getElementById("msg").innerHTML = "🎉 Correct! You won ₹" + prizeMoney + " in " + attempts + " attempts!";
+    } 
+    else {
+        prizeMoney -= 10;
+
+        if (userGuess < randomNumber) {
+            document.getElementById("msg").innerHTML = "📉 Try Bigger Number!";
+        } else {
+            document.getElementById("msg").innerHTML = "📈 Try Smaller Number!";
+        }
+
+        document.getElementById("prize").innerHTML = "💰 Prize: ₹" + prizeMoney;
+
+        if (prizeMoney <= 0) {
+            document.getElementById("msg").innerHTML = "❌ Game Over! Prize is ₹0. Number was " + randomNumber;
+        }
+    }
+}
+</script>
+
+</body>
+</html>

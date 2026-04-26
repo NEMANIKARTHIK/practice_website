@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Friends Chat</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #74ebd5, #9face6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Chat box */
+#chatBox {
+    width: 350px;
+    height: 450px;
+    background: white;
+    border-radius: 15px;
+    padding: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Messages area */
+#messages {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+
+/* Input */
+input {
+    padding: 10px;
+    width: 70%;
+}
+
+button {
+    padding: 10px;
+    background: #667eea;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* Message styles */
+.user {
+    text-align: right;
+    color: blue;
+    margin: 5px;
+}
+
+.friend {
+    text-align: left;
+    color: green;
+    margin: 5px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="chatBox">
+    <div id="messages"></div>
+
+    <div>
+        <input type="text" id="inputMsg" placeholder="Type message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+
+// Random reply messages
+let replies = [
+    "Your friend is great 😄",
+    "Haha thanks! You too!",
+    "We are awesome friends!",
+    "That's so kind of you!",
+    "Best friends forever!",
+    "You made my day 😊"
+];
+
+function sendMessage() {
+    let input = document.getElementById("inputMsg");
+    let msg = input.value;
+
+    if (msg === "") return;
+
+    let chat = document.getElementById("messages");
+
+    // User message
+    chat.innerHTML += `<div class="user">${msg}</div>`;
+
+    // Random reply
+    let randomReply = replies[Math.floor(Math.random() * replies.length)];
+
+    setTimeout(() => {
+        chat.innerHTML += `<div class="friend">${randomReply}</div>`;
+        chat.scrollTop = chat.scrollHeight;
+    }, 500);
+
+    input.value = "";
+}
+
+</script>
+
+</body>
+</html>

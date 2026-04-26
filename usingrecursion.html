@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recursive Table</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        td {
+            border: 2px solid black;
+            padding: 10px;
+            text-align: center;
+            width: 100px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Generate Table using Recursion</h2>
+
+Enter n value:
+<input type="number" id="num">
+<button onclick="createTable()">Generate</button>
+
+<div id="output"></div>
+
+<script>
+function generateRows(n) {
+    // Base condition
+    if (n <= 0) {
+        return "";
+    }
+
+    // Recursive call
+    return generateRows(n - 1) + "<tr><td>Row " + n + "</td></tr>";
+}
+
+function createTable() {
+    var n = document.getElementById("num").value;
+    var output = document.getElementById("output");
+
+    var table = "<table>";
+    table += generateRows(n);
+    table += "</table>";
+
+    output.innerHTML = table;
+}
+</script>
+
+</body>
+</html>

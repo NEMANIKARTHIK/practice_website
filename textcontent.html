@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live DOM Playground</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* Main layout */
+        .container {
+            display: flex;
+            height: 80vh;
+        }
+
+        /* Left side controls */
+        .controls {
+            width: 30%;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 8px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        /* Center message */
+        .output-area {
+            width: 70%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #output {
+            padding: 20px;
+            border: 2px solid black;
+            font-size: 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Live DOM Playground</h1>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="controls">
+Enter text
+        <input type= enter text"text" id="textInput" placeholder="Enter text"
+               onkeyup="updateText()">
+
+        <label>Choose Color:</label><br>
+        <input type="color" id="colorPicker" onchange="updateColor()">
+
+        <br>
+
+        <label>Font Size:</label><br>
+        <select id="fontSize" onchange="updateSize()">
+            <option value="16px">Small</option>
+            <option value="24px" selected>Medium</option>
+            <option value="32px">Large</option>
+            <option value="40px">Extra Large</option>
+        </select>
+    </div>
+
+    <!-- CENTER MESSAGE -->
+    <div class="output-area">
+        <div id="output">This is the default message</div>
+    </div>
+
+</div>
+
+<script>
+function updateText() {
+    let text = document.getElementById("textInput").value;
+    document.getElementById("output").innerHTML =
+        text || "This is the default message";
+}
+
+function updateColor() {
+    let color = document.getElementById("colorPicker").value;
+    document.getElementById("output").style.color = color;
+}
+
+function updateSize() {
+    let size = document.getElementById("fontSize").value;
+    document.getElementById("output").style.fontSize = size;
+}
+</script>
+
+</body>
+</html>

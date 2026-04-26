@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamic Table Generator</title>
+    <style>
+        table { width: 50%; border-collapse: collapse; margin: 20px 0; font-family: sans-serif; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        tr:nth-child(even) { background-color: #fafafa; }
+    </style>
+</head>
+<body>
+
+    <h2>Flower Inventory</h2>
+    <table id="flowerTable">
+        <thead>
+            <tr>
+                <th>Flower Name</th>
+                <th>Color</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            </tbody>
+  
+<script>
+function testFunction(){
+const myObj=[{"name":"karthik"},{"name":"karthik"},{"name":"karthik"}];
+let text="<table border='1'>"
+for(let x in myObj){
+text+="<tr><td>"+myObj[x].name+"</td></tr>";
+}
+
+text +="</table>"
+}
+documnet.getElementById("res").innerHTML=text;
+}
+</script>
+  </table>
+</body>

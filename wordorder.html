@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+    <h2>Simple Word Sorter</h2>
+
+    <input type="text" id="myInput" placeholder="Type words here...">
+    
+    <button onclick="processText()">Sort Now</button>
+
+    <p id="display"></p>
+
+    <script>
+        function processText() {
+            // 1. Get the text from the input
+            var s = document.getElementById("myInput").value;
+
+            // 2. Split into words (becomes an array)
+            var words = s.split(" ");
+
+            // 3. Sort them alphabetically
+            words.sort();
+
+            // 4. Combine them back into a sentence
+            var result = words.join(" ");
+
+            // 5. Display the result
+            document.getElementById("display").innerText = result;
+        }
+    </script>
+
+</body>
+</html>
